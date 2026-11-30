@@ -63,4 +63,4 @@ def test_catalyst_8300_26_1():
     doc = document("routers/cloud_edge/c8300/rel_notes/26-x/release-notes-catalyst-8200-and-catalyst-8300-series-edge-platforms-release-26-1-x.html")
     assert ("CSCwu11498", "26.1.2", "resolved") in facts(doc)
     assert ("CSCws72902", "26.1.1", "open") in facts(doc)
-    assert doc.versions == ["26.1.1", "26.1.2"]
+    assert doc.versions == ["26.1.1", "26.1.2", "26.1.3"]
