@@ -295,11 +295,12 @@
       "families": [
         "Secure Firewall Threat Defense"
       ],
-      "revised": "2026-11-21",
+      "revised": "2026-12-02",
       "chapters": [],
       "etags": [
         "1d2396-65c8830da0788",
-        "1d69c6-660c5eeb74264"
+        "1d69c6-660c5eeb74264",
+        "21568e-6619d42147d72"
       ]
     },
     {
@@ -308,10 +309,11 @@
       "families": [
         "Secure Firewall Threat Defense"
       ],
-      "revised": "2026-09-29",
+      "revised": "2026-12-02",
       "chapters": [],
       "etags": [
-        "fc5f8-65c9f928d3ee5"
+        "fc5f8-65c9f928d3ee5",
+        "ffcaf-6619d3233ff04"
       ]
     },
     {
