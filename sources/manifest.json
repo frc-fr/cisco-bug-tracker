@@ -335,10 +335,11 @@
       "families": [
         "IOS 15 M&T platforms"
       ],
-      "revised": "2026-09-12",
+      "revised": "2026-12-04",
       "chapters": [],
       "etags": [
-        "72207-65b48bc1b4d09"
+        "72207-65b48bc1b4d09",
+        "72f64-661c8fbba61b1"
       ]
     },
     {
