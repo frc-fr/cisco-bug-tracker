@@ -506,11 +506,12 @@
       "families": [
         "Catalyst 8000V"
       ],
-      "revised": "2026-11-26",
+      "revised": "2026-12-06",
       "chapters": [],
       "etags": [
         "5ace7-65b541d54207c",
-        "5ac58-6612533088f00"
+        "5ac58-6612533088f00",
+        "601ee-661f3338fa85e"
       ]
     },
     {
@@ -621,11 +622,12 @@
       "families": [
         "Catalyst 8000V"
       ],
-      "revised": "2026-11-24",
+      "revised": "2026-12-06",
       "chapters": [],
       "etags": [
         "43e15-65a3a62eade93",
-        "567d7-660fec191d1a9"
+        "567d7-660fec191d1a9",
+        "567d7-661f5fb956361"
       ]
     },
     {
@@ -1268,10 +1270,11 @@
       "families": [
         "ASR 1000"
       ],
-      "revised": "2026-08-20",
+      "revised": "2026-12-06",
       "chapters": [],
       "etags": [
-        "4d12d-65971e48243d1"
+        "4d12d-65971e48243d1",
+        "53729-661f23bdd9170"
       ]
     },
     {
@@ -1599,10 +1602,11 @@
         "Catalyst 8200",
         "Catalyst 8300"
       ],
-      "revised": "2026-09-16",
+      "revised": "2026-12-05",
       "chapters": [],
       "etags": [
-        "6634f-65b9591c33fe8"
+        "6634f-65b9591c33fe8",
+        "6b09c-661dd7f2da823"
       ]
     },
     {
@@ -1743,11 +1747,12 @@
         "Catalyst 8200",
         "Catalyst 8300"
       ],
-      "revised": "2026-11-24",
+      "revised": "2026-12-06",
       "chapters": [],
       "etags": [
         "46112-65a3a35e2db49",
-        "5a2ae-660fec18e85c6"
+        "5a2ae-660fec18e85c6",
+        "5a2ae-661f5f4a9be84"
       ]
     },
     {
@@ -1848,10 +1853,11 @@
       "families": [
         "Catalyst 8500"
       ],
-      "revised": "2026-08-23",
+      "revised": "2026-12-06",
       "chapters": [],
       "etags": [
-        "67653-659bd524c7661"
+        "67653-659bd524c7661",
+        "6cbc4-661eff6af8d24"
       ]
     },
     {
