@@ -783,8 +783,10 @@
         "ISR 1000"
       ],
       "chapters": [],
-      "revised": null,
-      "etags": []
+      "revised": "2026-12-07",
+      "etags": [
+        "61066-662042def3b2e"
+      ]
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/1100/release/17-16/isr1k-rel-notes-xe-17-16-x.html",
