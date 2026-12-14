@@ -6030,8 +6030,11 @@
       "families": [
         "Cisco 8000"
       ],
-      "etags": [],
-      "chapters": []
+      "chapters": [],
+      "etags": [
+        "b9c5f-6625ea8c35438"
+      ],
+      "revised": "2026-12-11"
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-asr-9000-series-routers-release-notes-2611.html",
@@ -6101,11 +6104,11 @@
       "families": [
         "ASR 9000"
       ],
+      "revised": "2026-12-11",
+      "chapters": [],
       "etags": [
         "72073-6625df8479433"
-      ],
-      "revised": "2026-12-11",
-      "chapters": []
+      ]
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs540-series-routers-release-notes-2611.html",
@@ -6180,6 +6183,18 @@
       "etags": [
         "5df8b-65c115940a40e"
       ]
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs5500-series-routers-release-notes-2641.html",
+      "system": "iosxr",
+      "families": [
+        "NCS 5500"
+      ],
+      "etags": [
+        "55e4a-6626a7813328d"
+      ],
+      "revised": "2026-12-12",
+      "chapters": []
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs560-series-routers-release-notes-2611.html",
