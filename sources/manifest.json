@@ -6126,6 +6126,66 @@
       ]
     },
     {
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs540-series-routers-release-notes-2612.html",
+      "system": "iosxr",
+      "families": [
+        "NCS 540"
+      ],
+      "etags": [
+        "50af4-6532b56e78b49"
+      ],
+      "revised": "2026-06-01",
+      "chapters": []
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs540-series-routers-release-notes-2621.html",
+      "system": "iosxr",
+      "families": [
+        "NCS 540"
+      ],
+      "etags": [
+        "69017-654063980e727"
+      ],
+      "revised": "2026-06-12",
+      "chapters": []
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs540-series-routers-release-notes-2622.html",
+      "system": "iosxr",
+      "families": [
+        "NCS 540"
+      ],
+      "etags": [
+        "3e129-65c160b8e5bd7"
+      ],
+      "revised": "2026-09-22",
+      "chapters": []
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs540-series-routers-release-notes-2631.html",
+      "system": "iosxr",
+      "families": [
+        "NCS 540"
+      ],
+      "etags": [
+        "577dd-65c116c8a728c"
+      ],
+      "revised": "2026-09-22",
+      "chapters": []
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs540-series-routers-release-notes-2641.html",
+      "system": "iosxr",
+      "families": [
+        "NCS 540"
+      ],
+      "etags": [
+        "527d7-6626a0764a968"
+      ],
+      "revised": "2026-12-12",
+      "chapters": []
+    },
+    {
       "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs5500-series-routers-release-notes-2611.html",
       "system": "iosxr",
       "families": [
@@ -6210,6 +6270,66 @@
         "4cc6e-64bdbd8937aaa",
         "4cc6e-64bee8423a2d5"
       ]
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs560-series-routers-release-notes-2612.html",
+      "system": "iosxr",
+      "families": [
+        "NCS 560"
+      ],
+      "etags": [
+        "454da-6532b7eee5d93"
+      ],
+      "revised": "2026-06-01",
+      "chapters": []
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs560-series-routers-release-notes-2621.html",
+      "system": "iosxr",
+      "families": [
+        "NCS 560"
+      ],
+      "etags": [
+        "57c32-6541bfaf344fc"
+      ],
+      "revised": "2026-06-13",
+      "chapters": []
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs560-series-routers-release-notes-2622.html",
+      "system": "iosxr",
+      "families": [
+        "NCS 560"
+      ],
+      "etags": [
+        "347b9-65c164d133e85"
+      ],
+      "revised": "2026-09-22",
+      "chapters": []
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs560-series-routers-release-notes-2631.html",
+      "system": "iosxr",
+      "families": [
+        "NCS 560"
+      ],
+      "etags": [
+        "469b0-65c119bc6c442"
+      ],
+      "revised": "2026-09-22",
+      "chapters": []
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-ncs560-series-routers-release-notes-2641.html",
+      "system": "iosxr",
+      "families": [
+        "NCS 560"
+      ],
+      "etags": [
+        "484fe-6629fbf576fe1"
+      ],
+      "revised": "2026-12-14",
+      "chapters": []
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus3000/101x/release-notes/cisco-nexus-3000-nxos-release-notes-1011.html",
