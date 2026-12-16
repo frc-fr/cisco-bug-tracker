@@ -1461,14 +1461,15 @@
       "families": [
         "ASR 920"
       ],
-      "revised": "2026-11-26",
+      "revised": "2026-12-16",
       "chapters": [
         "https://www.cisco.com/c/en/us/td/docs/routers/asr920/release/notes/17-15-1/b-rn-xe-17-15-1-asr920/m-caveats-17-15-x-asr920.html"
       ],
       "etags": [
         "1dca20-63d7268805508",
         "1dc242-6476476557cf1",
-        "1e0d06-66126e47c7fb3"
+        "1e0d06-66126e47c7fb3",
+        "1e6183-662c059d77e36"
       ]
     },
     {
