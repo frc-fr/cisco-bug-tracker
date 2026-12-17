@@ -338,13 +338,14 @@
       "families": [
         "IOS 15 M&T platforms"
       ],
-      "revised": "2026-12-14",
+      "revised": "2026-12-16",
       "chapters": [],
       "etags": [
         "72207-65b48bc1b4d09",
         "72f64-661c8fbba61b1",
         "730bb-6620a2b20e4e1",
-        "734cb-6629558a35a84"
+        "734cb-6629558a35a84",
+        "734cb-662c80d6ef252"
       ]
     },
     {
@@ -643,10 +644,11 @@
       "families": [
         "Catalyst 8000V"
       ],
-      "revised": "2026-11-02",
+      "revised": "2026-12-17",
       "chapters": [],
       "etags": [
-        "4f1b0-65f4ad15c1ca8"
+        "4f1b0-65f4ad15c1ca8",
+        "56f73-662cf83af90db"
       ]
     },
     {
@@ -1989,10 +1991,11 @@
       "families": [
         "Catalyst 8500"
       ],
-      "revised": "2026-11-02",
+      "revised": "2026-12-17",
       "chapters": [],
       "etags": [
-        "5b73e-65f4d4cf66071"
+        "5b73e-65f4d4cf66071",
+        "63d17-662cf9937d081"
       ]
     },
     {
@@ -2905,11 +2908,12 @@
       "families": [
         "Catalyst 9400"
       ],
-      "revised": "2026-03-17",
+      "revised": "2026-12-16",
       "chapters": [],
       "etags": [
         "76c24-64d30d923d4ad",
-        "76c24-64d30db8d4252"
+        "76c24-64d30db8d4252",
+        "144da9-662c871b7f6fc"
       ]
     },
     {
