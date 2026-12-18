@@ -242,12 +242,13 @@
       "families": [
         "Secure Firewall Threat Defense"
       ],
-      "revised": "2026-12-08",
+      "revised": "2026-12-17",
       "chapters": [],
       "etags": [
         "142816-66033b73e1018",
         "141d65-660cef4f2af1e",
-        "143eb2-66219934536dd"
+        "143eb2-66219934536dd",
+        "15f106-662d900a2c436"
       ]
     },
     {
@@ -470,14 +471,15 @@
       "families": [
         "Catalyst 8000V"
       ],
-      "revised": "2026-12-10",
+      "revised": "2026-12-17",
       "chapters": [],
       "etags": [
         "735fb-65a838b022ef6",
         "735fb-65a80134f7d95",
         "735af-66004c3bdad9e",
         "734e3-66123258242df",
-        "734e3-66247d03f7560"
+        "734e3-66247d03f7560",
+        "7353c-662d8adb5360d"
       ]
     },
     {
