@@ -184,5 +184,7 @@
   {"date": "2026-12-16", "system": "iosxe", "version": "17.15.7", "kind": "fixed_added", "bugs": ["CSCwt58738", "CSCwt96139", "CSCww48908", "CSCwx20122"]},
   {"date": "2026-12-17", "system": "iosxe", "version": "17.15.7", "kind": "fixed_added", "bugs": ["CSCwx53884"]},
   {"date": "2026-12-17", "system": "iosxe", "version": "17.15.7", "kind": "known_added", "bugs": ["CSCvu14870", "CSCwp21442", "CSCwt05119"]},
-  {"date": "2026-12-17", "system": "iosxe", "version": "26.2.2", "kind": "version", "bugs": []}
+  {"date": "2026-12-17", "system": "iosxe", "version": "26.2.2", "kind": "version", "bugs": []},
+  {"date": "2026-12-17", "system": "nxos", "version": "10.3(11)M", "kind": "version", "bugs": []},
+  {"date": "2026-12-18", "system": "nxos", "version": "10.7(1)F", "kind": "version", "bugs": []}
 ]

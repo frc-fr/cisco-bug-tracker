@@ -6041,7 +6041,8 @@
       "chapters": [],
       "revised": "2026-12-11",
       "etags": [
-        "b9c5f-6625ea8c35438"
+        "b9c5f-6625ea8c35438",
+        "W/\"b9c5f-6625ea8c35438"
       ]
     },
     {
@@ -6507,6 +6508,18 @@
       ]
     },
     {
+      "url": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus3000/103x/release-notes/cisco-nexus-3000-nxos-release-notes-10311.html",
+      "system": "nxos",
+      "families": [
+        "Nexus 3000"
+      ],
+      "etags": [
+        "2bf00-662e49a088898"
+      ],
+      "revised": "2026-12-18",
+      "chapters": []
+    },
+    {
       "url": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus3000/103x/release-notes/cisco-nexus-3000-nxos-release-notes-1032.html",
       "system": "nxos",
       "families": [
@@ -6834,6 +6847,15 @@
       ]
     },
     {
+      "url": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus3000/107x/release-notes/cisco-n3000-series-nxos-release-notes-1071F.html",
+      "system": "nxos",
+      "families": [
+        "Nexus 3000"
+      ],
+      "etags": [],
+      "chapters": []
+    },
+    {
       "url": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/101x/release-notes/cisco-nexus-9000-nxos-release-notes-1011.html",
       "system": "nxos",
       "families": [
@@ -7004,6 +7026,18 @@
       "etags": [
         "656b4-6590c2898a635"
       ]
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/release-notes/cisco-nexus-9000-nxos-release-notes-10311.html",
+      "system": "nxos",
+      "families": [
+        "Nexus 9000"
+      ],
+      "etags": [
+        "6578b-662dff7157c8f"
+      ],
+      "revised": "2026-12-18",
+      "chapters": []
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/release-notes/cisco-nexus-9000-nxos-release-notes-1032.html",
