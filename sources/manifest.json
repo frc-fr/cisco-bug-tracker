@@ -3840,11 +3840,12 @@
       "families": [
         "Cisco 8000"
       ],
-      "revised": "2025-10-04",
+      "revised": "2026-12-19",
       "chapters": [],
       "etags": [
         "11189e-639b3fd463705",
-        "11189e-6405849671071"
+        "11189e-6405849671071",
+        "111d8f-662f732172fcd"
       ]
     },
     {
@@ -6853,7 +6854,10 @@
         "Nexus 3000"
       ],
       "chapters": [],
-      "etags": []
+      "etags": [
+        "3ca47-662f58f3ff4c1"
+      ],
+      "revised": "2026-12-19"
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/101x/release-notes/cisco-nexus-9000-nxos-release-notes-1011.html",
