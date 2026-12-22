@@ -127,17 +127,20 @@ def extract_all(manifest_path: Path, cache: Path, output: Path, changes_path: Pa
     headings: Dict[str, Dict[str, bool]] = {}
     urls: Dict[str, str] = {}
     prose: List[dict] = []
+    # What the last reading of each note said: a note the cache no longer holds is reported from it.
+    summaries_path = report.summaries_path(report_path)
+    summaries = {key: found for key, found in report.load(summaries_path).items() if key in manifest}
     total = 0
     for key, entry in sorted(manifest.items()):
         folder = cache / key
         old = before.get(key)
-        if not (folder / "pages.json").exists() and not entry.get("unavailable"):
-            continue
+        cached = (folder / "pages.json").exists()
         total += 1
         url, group = entry["url"], SYSTEMS[entry["system"]]
         findings: List[dict] = []
         document = None
-        if (folder / "pages.json").exists():
+        reading: Optional[dict] = None
+        if cached:
             try:
                 document = parse_document(cached_pages(folder), entry["system"])
             except Exception as error:  # A note that breaks the parser must not pass silently.
@@ -148,15 +151,14 @@ def extract_all(manifest_path: Path, cache: Path, output: Path, changes_path: Pa
         elif entry.get("unavailable"):
             findings.append(report.finding("unreachable", "http", url, "", [],
                                            "the note no longer answers: its last reading stays"))
-        ids = {"vendor": set(), "read": set(), "ruled": set(), "failed": set(), "unaccounted": set()}
         if document:
-            findings += document.findings
+            found = list(document.findings)
             ids = document.accounting()
             places: Dict[Tuple[str, str], List[str]] = {}
             for bug in sorted(ids["unaccounted"]):
                 places.setdefault(document.listed[bug], []).append(bug)
             for (page, where), bugs in places.items():
-                findings.append(report.finding("suspect", "unaccounted", page, where, bugs,
+                found.append(report.finding("suspect", "unaccounted", page, where, bugs,
                                                "bug IDs the note lists that no rule of the code accounts for"))
             count = len(ids["read"])
             had = len({o["bug_id"] for o in old["observations"]}) if old else 0
@@ -164,26 +166,39 @@ def extract_all(manifest_path: Path, cache: Path, output: Path, changes_path: Pa
                 findings.append(report.finding("suspect", "lost_bugs", url, "", [], f"the note had {had} bugs and has none now"))
             elif had and count < (1 - report.DROP_LIMIT) * had:
                 findings.append(report.finding("suspect", "drop", url, "", [], f"{count} bugs read, {had} before"))
-            headings[key] = document.headings
-            if document.prose:
-                prose.append({"key": key, "title": document.title, "page": url, "count": len(document.prose),
-                              "ids": sorted(document.prose)[:report.EXAMPLES]})
+            reading = report.summary(document.title, found, ids, document.headings, document.prose)
+        elif not cached:
+            reading = summaries.get(key)
+            if reading is None and old:
+                reading = report.last_reading(old["title"], len({o["bug_id"] for o in old["observations"]}))
+            if reading is None and not entry.get("unavailable"):
+                findings.append(report.finding("unreachable", "http", url, "", [], "the note was never downloaded"))
+        if reading:
+            findings += reading["findings"]
+            headings[key] = reading["headings"]
+            if reading["prose"]:
+                prose.append({"key": key, "title": reading["title"], "page": url, "count": len(reading["prose"]),
+                              "ids": reading["prose"][:report.EXAMPLES]})
+        ids = reading["ids"] if reading else report.NO_IDS
         urls[key] = url
-        keep = document is None or any(f["rule"] in ("lost_bugs", "drop") for f in findings)
+        # A note this run had no reason to download again is read already: nothing is kept in place of a new reading.
+        keep = (cached or bool(entry.get("unavailable"))) and (
+            document is None or any(f["rule"] in ("lost_bugs", "drop") for f in findings))
         if document and not keep:
             target = output / entry["system"] / f"{key}.json"
             write_document(target, key, entry, document)
+            summaries[key] = reading
             written[key] = json.loads(target.read_text(encoding="utf-8"))
             log.info("%s: %d observations, %d security entries left out", key, len(document.observations), document.skipped)
         totals = groups.setdefault(group, {"name": group, "documents": 0, "vendor": 0, "read": 0, "ruled": 0, "failed": 0, "unaccounted": 0})
         totals["documents"] += 1
         for bucket in ("vendor", "read", "ruled", "failed", "unaccounted"):
-            totals[bucket] += len(ids[bucket])
+            totals[bucket] += report.size(ids[bucket])
         if report.status_of(findings) != "read":
             kept = (old.get("revised") or "—") if keep and old else None
             # An unreachable note may have cached a landing page: its last reading names it better.
             title = (old or {}).get("title") if old and (entry.get("unavailable") or not document) else None
-            title = title or (document.title if document else url)
+            title = title or (reading["title"] if reading else url)
             if entry.get("unavailable") == "withdrawn":
                 # What the address now shows is a landing page: the file name names the note better.
                 title = url.rsplit("/", 1)[-1]
@@ -191,6 +206,7 @@ def extract_all(manifest_path: Path, cache: Path, output: Path, changes_path: Pa
     for found in entries:
         if found["status"] in report.TO_FIX:
             log.warning("%s: %s %s", found["key"], found["status"], ", ".join(sorted({f["rule"] for f in found["findings"]})))
+    report.save_summaries(summaries_path, summaries)
     order = list(SYSTEMS.values())
     summary = report.build(report_path, entries, total, sorted(groups.values(), key=lambda g: order.index(g["name"])),
                            report.unused_sections(headings, urls), prose)

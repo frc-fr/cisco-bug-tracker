@@ -22,6 +22,7 @@ from urllib.parse import urljoin, urlsplit
 import requests
 
 from .parser import chapter_links, parse_page
+from .report import ADAPT
 
 log = logging.getLogger(__name__)
 
@@ -156,7 +157,8 @@ def discover(catalog: dict, client: Client) -> Dict[str, Tuple[str, List[str]]]:
             elif url and re.search(catalog["note"], url) and not excluded(url, catalog):
                 unknown.setdefault(url, listing)
     for url, listing in sorted(unknown.items()):
-        log.error("%s: a note that sources/catalog.json neither follows nor leaves out (listed on %s)", url, listing)
+        log.error("%s: a note that sources/catalog.json neither follows nor leaves out (listed on %s)", url, listing,
+                  extra=ADAPT)
     for url in catalog.get("seeds", []):
         target = classify(url, catalog)
         if target:
@@ -233,6 +235,38 @@ def download_document(client: Client, entry: dict, folder: Path) -> Optional[str
     return None
 
 
+def refresh(client: Client, entry: dict, folder: Path, today: datetime) -> bool:
+    """Check one note and download it if it is new or changed; whether it was downloaded."""
+    # A note read before is in data/: the cache only spares downloading it again.
+    known = "chapters" in entry
+    if known and not due(entry, today):
+        return False
+    etag = pdf_state(client, entry["url"])
+    etags = entry.pop("etags", None) or ([entry["etag"]] if entry.get("etag") else [])
+    entry.pop("etag", None)
+    entry["etags"] = etags
+    seen = entry.get("revised")
+    copy = etag_date(etag) if etag else None
+    if copy:
+        # A stale server must not take the date back: the latest copy seen wins.
+        entry["revised"] = max(filter(None, [copy, seen]))
+    if known:
+        if not etag:
+            # Without a PDF, nothing tells a change: the note is read again once a week.
+            if not weekly(entry, today):
+                return False
+        elif etag in etags or (copy and seen and copy <= seen):
+            return False
+    refusal = download_document(client, entry, folder)
+    if refusal is not None:
+        entry["unavailable"] = refusal
+        return False
+    if etag:
+        entry["etags"] = (etags + [etag])[-KNOWN_ETAGS:]
+    entry.pop("unavailable", None)
+    return True
+
+
 def update(manifest_path: Path, catalog_path: Path, cache: Path, client: Client, today: Optional[datetime] = None) -> List[str]:
     """Add the new notes, check the known ones, download what changed; return the keys downloaded."""
     today = today or datetime.now(timezone.utc)
@@ -247,39 +281,21 @@ def update(manifest_path: Path, catalog_path: Path, cache: Path, client: Client,
             manifest[key].update(system=system, families=families)
     downloaded = []
     for key, entry in sorted(manifest.items(), key=lambda item: sort_key(item[1])):
-        folder = cache / key
-        # A note read before is in data/: the cache only spares downloading it again.
-        known = "chapters" in entry
-        if known and not due(entry, today):
+        before = dict(entry)
+        try:
+            changed = refresh(client, entry, cache / key, today)
+        except (RuntimeError, OSError) as error:
+            # As it was: the next run sees the same change, and downloads the note then.
+            entry.clear()
+            entry.update(before)
+            log.error("%s not checked: %s", key, error)
             continue
-        etag = pdf_state(client, entry["url"])
-        etags = entry.pop("etags", None) or ([entry["etag"]] if entry.get("etag") else [])
-        entry.pop("etag", None)
-        entry["etags"] = etags
-        seen = entry.get("revised")
-        copy = etag_date(etag) if etag else None
-        if copy:
-            # A stale server must not take the date back: the latest copy seen wins.
-            entry["revised"] = max(filter(None, [copy, seen]))
-        if known:
-            if not etag:
-                # Without a PDF, nothing tells a change: the note is read again once a week.
-                if not weekly(entry, today):
-                    continue
-            elif etag in etags or (copy and seen and copy <= seen):
-                continue
-        refusal = download_document(client, entry, folder)
-        if refusal is None:
-            if etag:
-                entry["etags"] = (etags + [etag])[-KNOWN_ETAGS:]
-            entry.pop("unavailable", None)
+        if changed:
             downloaded.append(key)
             log.info("%s: downloaded (%d chapters)", key, len(entry.get("chapters", [])))
             if len(downloaded) % 25 == 0:
                 # A long first collection keeps what it got if it is stopped.
                 save_manifest(manifest_path, manifest)
-        else:
-            entry["unavailable"] = refusal
     save_manifest(manifest_path, manifest)
     return downloaded
 

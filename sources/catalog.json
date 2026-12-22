@@ -74,7 +74,7 @@
     {"pattern": "/routers/iosxr/release-notes/.*/cisco-ncs560-series", "system": "iosxr", "families": ["NCS 560"]},
     {"pattern": "/iosxr/cisco8000/general/.*/b-release-notes-cisco8(k|010)", "system": "iosxr", "families": ["Cisco 8000"]},
     {"pattern": "/routers/iosxr/release-notes/.*/cisco-8000-series-routers", "system": "iosxr", "families": ["Cisco 8000"]},
-    {"pattern": "/nx-os/nexus9000/\\d+x/release-notes/cisco-nexus-9000-nxos-release-notes", "system": "nxos", "families": ["Nexus 9000"]},
+    {"pattern": "/nx-os/nexus9000/\\d+x/release-notes/cisco-(nexus-9000|n9000-series)-nxos-release-notes", "system": "nxos", "families": ["Nexus 9000"]},
     {"pattern": "/switches/datacenter/nexus9000/sw/9\\dx/release/notes/", "system": "nxos", "families": ["Nexus 9000"]},
     {"pattern": "/switches/datacenter/nexus3000/sw/release/notes/", "system": "nxos", "families": ["Nexus 3000"]},
     {"pattern": "/switches/datacenter/nexus3(400s|548|600)/sw/", "system": "nxos", "families": ["Nexus 3000"]},

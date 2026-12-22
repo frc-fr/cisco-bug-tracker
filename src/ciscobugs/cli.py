@@ -48,6 +48,9 @@ def main() -> None:
         left = report.check(report.load(args.report))
         for line in left:
             print(line)
+        # Not red yet: an annotation on the page of the run.
+        for line in report.waiting(report.load(args.report)):
+            print(f"::warning::{line}")
         sys.exit(1 if left else 0)
     elif args.command == "build":
         from . import build

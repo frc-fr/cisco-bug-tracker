@@ -1,4 +1,6 @@
 """Unit tests on small pages written for the purpose, in the layouts Cisco uses."""
+import json
+from pathlib import Path
 from datetime import datetime, timezone
 
 from ciscobugs import collect
@@ -359,3 +361,61 @@ def test_every_listed_bug_is_accounted_for():
     assert document.listed["CSCwf00009"] == (URL, "Field Notices")
     assert [f["rule"] for f in document.findings] == ["security", "no_caption", "status_unknown", "rommon"]
     assert document.warnings and document.skipped == 1
+
+
+def test_a_network_failure_leaves_a_note_as_it_was(tmp_path, monkeypatch):
+    """The next run must see the same change: the state of the note is only updated once downloaded."""
+    base = "https://www.cisco.com/c/en/us/td/docs/"
+    urls = [base + "ios-xml/ios/15-9m/release/notes/a.html", base + "ios-xml/ios/15-9m/release/notes/b.html"]
+    entries = {collect.document_key(u): {"url": u, "system": "ios", "families": [], "chapters": [], "etags": ["old"]} for u in urls}
+    manifest, catalog = tmp_path / "manifest.json", tmp_path / "catalog.json"
+    collect.save_manifest(manifest, entries)
+    before = collect.load_manifest(manifest)
+    monkeypatch.setattr(collect, "load_catalog", lambda path: {})
+    monkeypatch.setattr(collect, "discover", lambda catalog, client: {})
+    monkeypatch.setattr(collect, "due", lambda entry, today: True)
+    monkeypatch.setattr(collect, "pdf_state", lambda client, url: "8c0fd-6406e3384ad3e")
+
+    def download(client, entry, folder):
+        if entry["url"].endswith("a.html"):
+            raise RuntimeError("giving up after 4 attempts")
+
+    monkeypatch.setattr(collect, "download_document", download)
+    keys = [collect.document_key(u) for u in urls]
+    assert collect.update(manifest, catalog, tmp_path, None) == [keys[1]]
+    after = collect.load_manifest(manifest)
+    assert after[keys[0]] == before[keys[0]] and after[keys[1]]["etags"] == ["old", "8c0fd-6406e3384ad3e"]
+
+
+def test_the_renamed_nexus_9000_notes_are_followed():
+    catalog = collect.load_catalog(Path("sources/catalog.json"))
+    notes = "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/release-notes/"
+    for name in ("cisco-n9000-series-nxos-release-notes-1071F.html", "cisco-nexus-9000-nxos-release-notes-1071F.html"):
+        assert collect.classify(notes + name, catalog) == ("nxos", ["Nexus 9000"])
+
+
+def test_the_report_covers_the_notes_out_of_the_cache(tmp_path):
+    """A run that downloads nothing reports, and publishes, every note read before."""
+    from ciscobugs import extract, report
+    url = "https://www.cisco.com/c/en/us/td/docs/x.html"
+    key = collect.document_key(url)
+    manifest = tmp_path / "manifest.json"
+    new = collect.document_key(url + "2")
+    collect.save_manifest(manifest, {key: {"url": url, "system": "ios", "families": [], "chapters": []},
+                                     new: {"url": url + "2", "system": "ios", "families": []}})
+    folder = tmp_path / "extracted/ios"
+    folder.mkdir(parents=True)
+    (folder / f"{key}.json").write_text(json.dumps({
+        "system": "ios", "title": "Notes", "revised": "2026-01-01", "versions": ["15.9(3)M"], "released": {},
+        "observations": [{"bug_id": "CSCaa00001", "version": "15.9(3)M", "status": "open"}]}))
+    arguments = [manifest, tmp_path / "cache", tmp_path / "extracted", tmp_path / "changes.json", tmp_path / "report.json"]
+    assert extract.extract_all(*arguments) == []
+    built = report.load(tmp_path / "report.json")
+    assert built["totals"]["read"] == 1 and built["groups"][0]["read"] == 1
+    assert [(d["key"], d["status"], d["kept"]) for d in built["documents"]] == [(new, "unreachable", None)]
+    found = report.summary("Notes", [report.finding("left_out", "security", url, "", ["CSCaa00002"], "")],
+                           {"vendor": {"1", "2"}, "read": {"1"}, "ruled": {"2"}, "failed": [], "unaccounted": []}, {}, [])
+    report.save_summaries(report.summaries_path(tmp_path / "report.json"), {key: found})
+    extract.extract_all(*arguments)
+    built = report.load(tmp_path / "report.json")
+    assert built["totals"]["left_out"] == 1 and built["groups"][0]["ruled"] == 1

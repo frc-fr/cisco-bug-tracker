@@ -4,7 +4,7 @@ title: Règles de cisco-bug-tracker
 description: Règles communes aux bug trackers et particularités des systèmes Cisco.
 resource: https://github.com/frc-fr/cisco-bug-tracker
 tags: [rules, cisco, ios, ios-xe, ios-xr, nx-os, asa, ftd, bug-tracker]
-timestamp: 2026-11-18T18:00:00+01:00
+timestamp: 2026-12-22T18:00:00+01:00
 product: IOS, IOS XE, IOS XR, NX-OS, Secure Firewall ASA, Secure Firewall Threat Defense
 site: https://frc-fr.github.io/cisco-bug-tracker/
 ---
@@ -21,7 +21,7 @@ Section identique dans forti-, juni-, palo-, cisco- et f5-bug-tracker. Toute mod
   - `collect` : met à jour l'état des sources et télécharge ce qui a changé.
   - `extract` : lit les documents en cache et écrit le rapport de traitement ; n'échoue que sous le seuil de publication.
   - `build` : croise les données et génère `dist/`.
-  - `check` : échoue s'il reste un document non compris, suspect ou inaccessible, ou une source en échec.
+  - `check` : échoue tout de suite si le code est à adapter (document non compris ou suspect, note que rien ne suit) ; pour un document inaccessible, au bout de 7 jours ; pour une source en échec, au bout de 48 heures. Avant, un simple avertissement.
 - Modules communs : `collect`, `parser`, `extract`, `normalize` (matériel), `build`, `feed`, `report` (identique partout), `cli`.
 - Modules propres au fournisseur (dates de support, fin de vie du matériel, sources annexes) : nommés d'après ce qu'ils lisent, décrits dans ses particularités.
 
@@ -31,7 +31,7 @@ Section identique dans forti-, juni-, palo-, cisco- et f5-bug-tracker. Toute mod
 - `.cache/` : documents bruts. Non versionné, gardé par le cache de la CI.
 - `data/extracted/` : un JSON par document, une ligne par bug pour des diffs lisibles. Commité.
 - `data/changes.json` : journal des nouveautés. Absent au départ : la première extraction sert de référence.
-- `data/report.json` : rapport du dernier traitement, une ligne par document. Commité.
+- `data/report.json` : rapport du dernier traitement, une ligne par document. Commité. Il couvre tous les documents suivis, même absents du cache.
 - `site/` : `index.html`, `app.js` (affichage), `logic.js` (règles de statut, testables), `i18n.js`, `theme.js`, `style.css`, mentions légales FR/EN.
 - `dist/` : site généré, avec `data/*.json` compacts et `feed.xml`. Non versionné.
 
@@ -58,6 +58,7 @@ Section identique dans forti-, juni-, palo-, cisco- et f5-bug-tracker. Toute mod
 - Un document non compris est publié pour ce qui est compris ; un document qui ne se lit plus ou perd plus de la moitié de ses bugs garde sa dernière lecture valide.
 - La mise à jour ne s'arrête que si moins de 75 % des documents sont lus : le site garde alors sa version précédente plutôt qu'un site vide.
 - Une source annexe (dates de support…) en échec garde ses dernières valeurs.
+- Une erreur réseau n'arrête que le document ou l'étape concernés : le reste est collecté, et le document est repris au passage suivant.
 - Le navigateur ne contacte jamais de service tiers.
 
 ## Contenu
@@ -130,7 +131,7 @@ Section identique dans forti-, juni-, palo-, cisco- et f5-bug-tracker. Toute mod
 - Cron du lundi au vendredi : 9 h 15, 14 h 15, 19 h 00, Europe/Paris.
 - Horaire décrit dans `sources/schedule.yml` et affiché sur le site, qui le lit au build.
 - Workflow GitHub sans déclencheur `schedule` (retardé ou oublié par GitHub) : lancé par `workflow_dispatch`.
-- Ordre : tests, collecte, extraction, commit des données, build, GitHub Pages, puis tests sur le corpus réel et `check` : un passage rouge demande d'adapter le code, le site est déjà à jour.
+- Ordre : tests, collecte, extraction, commit des données, build, GitHub Pages, puis tests sur le corpus réel et `check` : un passage rouge demande d'adapter le code, ou signale un incident qui dure ; le site est déjà à jour.
 - Flux RSS/Atom des nouveautés.
 - CSP stricte : aucun script, style ou service tiers.
 
@@ -176,6 +177,7 @@ Section identique dans forti-, juni-, palo-, cisco- et f5-bug-tracker. Toute mod
 - Pages HTML sur www.cisco.com/c/en/us/td/docs/, autorisées par robots.txt.
 - Nouvelles notes trouvées sur la page « Release Notes » de chaque gamme (`/c/en/us/support/`).
 - Lien de ces pages qui ressemble à une note (motif `note` du catalogue) : suivi par un motif, ou écarté par une exclusion qui dit pourquoi ; sinon erreur de la source « notes », le passage finit en rouge.
+- Rapport complet à chaque passage : ce que le rapport dit d'un document est commité dans `data/summaries.json`, refait quand le document est relu.
 - FTD 10.0 et suivantes : Cisco publie deux notes par branche, « management center » et « device manager », avec les mêmes bugs ; la première est lue, la seconde écartée.
 - Note en « livre » : suivie jusqu'aux chapitres qui contiennent des bugs.
 - Pages HTML sans ETag ni Last-Modified : HEAD sur le PDF généré de la note pour savoir si elle a changé.
