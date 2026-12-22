@@ -7425,11 +7425,11 @@
       "families": [
         "Nexus 9000"
       ],
+      "revised": "2026-12-18",
+      "chapters": [],
       "etags": [
         "dcd30-662e6fbfabca4"
-      ],
-      "revised": "2026-12-18",
-      "chapters": []
+      ]
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus3000/sw/release/notes/921/n3k_921_nxos_rn.html",
