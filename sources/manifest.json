@@ -1309,11 +1309,12 @@
       "families": [
         "ASR 1000"
       ],
-      "revised": "2026-10-13",
+      "revised": "2026-12-22",
       "chapters": [],
       "etags": [
         "3e07a-65db9f5275bcb",
-        "3e07a-65db80899371b"
+        "3e07a-65db80899371b",
+        "43232-6633103c2156f"
       ]
     },
     {
@@ -1644,11 +1645,12 @@
         "Catalyst 8200",
         "Catalyst 8300"
       ],
-      "revised": "2026-10-14",
+      "revised": "2026-12-22",
       "chapters": [],
       "etags": [
         "84a89-65dcadcd3063b",
-        "84a89-65db87f2e8800"
+        "84a89-65db87f2e8800",
+        "8fbaa-6633226233af6"
       ]
     },
     {
@@ -1788,11 +1790,12 @@
       "families": [
         "Catalyst 8500"
       ],
-      "revised": "2026-10-13",
+      "revised": "2026-12-22",
       "chapters": [],
       "etags": [
         "7e6c3-65db8334ec48c",
-        "7e6c3-65db80cc53900"
+        "7e6c3-65db80cc53900",
+        "8d4e4-66331084c20e4"
       ]
     },
     {
