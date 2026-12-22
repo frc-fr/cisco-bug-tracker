@@ -543,11 +543,12 @@
       "families": [
         "Catalyst 8000V"
       ],
-      "revised": "2026-10-13",
+      "revised": "2026-12-22",
       "chapters": [],
       "etags": [
         "847fb-65db8c798e8af",
-        "847fb-65db88567e20b"
+        "847fb-65db88567e20b",
+        "901d2-6633544bd9d0b"
       ]
     },
     {
@@ -7417,6 +7418,18 @@
       "etags": [
         "7c9b0-659a22b01d544"
       ]
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/release-notes/cisco-n9000-series-nxos-release-notes-1071F.html",
+      "system": "nxos",
+      "families": [
+        "Nexus 9000"
+      ],
+      "etags": [
+        "dcd30-662e6fbfabca4"
+      ],
+      "revised": "2026-12-18",
+      "chapters": []
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus3000/sw/release/notes/921/n3k_921_nxos_rn.html",
