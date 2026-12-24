@@ -1034,8 +1034,10 @@
         "ISR 4000"
       ],
       "chapters": [],
-      "revised": null,
-      "etags": []
+      "revised": "2026-08-19",
+      "etags": [
+        "6e341-659625af4ff6a"
+      ]
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/release/xe-17-13/isr4k-rel-notes-xe-17-13.html",
