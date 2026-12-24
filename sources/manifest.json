@@ -118,10 +118,11 @@
       "families": [
         "Secure Firewall ASA"
       ],
-      "revised": "2026-10-29",
+      "revised": "2026-12-23",
       "chapters": [],
       "etags": [
-        "77114-65f034fd1c382"
+        "77114-65f034fd1c382",
+        "7def2-6635173f8ac06"
       ]
     },
     {
