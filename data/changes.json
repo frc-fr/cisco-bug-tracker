@@ -190,5 +190,6 @@
   {"date": "2026-12-22", "system": "iosxe", "version": "17.18.6", "kind": "version", "bugs": []},
   {"date": "2026-12-22", "system": "nxos", "version": "10.7(1)F", "kind": "fixed_added", "bugs": ["CSCwp18207", "CSCwr07360", "CSCwr51758", "CSCws33167", "CSCwt35981", "CSCwt50749", "CSCwt62488", "CSCwt89636", "CSCwu61133", "CSCwu62442", "CSCwu72157", "CSCwv93317", "CSCwv93945", "CSCww40941", "CSCww62799", "CSCww85976", "CSCwx23684", "CSCwx67998", "CSCwx80220"]},
   {"date": "2026-12-22", "system": "nxos", "version": "10.7(1)F", "kind": "known_added", "bugs": ["CSCvt37624", "CSCvz63028", "CSCwh44244", "CSCwh88451", "CSCwi22304", "CSCwi24238", "CSCwi57646", "CSCwi87175", "CSCwi95768", "CSCwi95977", "CSCwq46356", "CSCwr42082", "CSCwr44095", "CSCwr44194", "CSCwr50915", "CSCwr99585", "CSCwt15780", "CSCwu09291", "CSCwu87074", "CSCwv10721", "CSCwv39432", "CSCwv40558", "CSCwv56679", "CSCww15538", "CSCww17623", "CSCww32661", "CSCww86717", "CSCww97741", "CSCwx17179", "CSCwx64351", "CSCwy02656", "CSCwy03682", "CSCwy32185", "CSCwy33188", "CSCwy42420", "CSCwy44115", "CSCwy44489"]},
-  {"date": "2026-12-24", "system": "asa", "version": "9.24(15)", "kind": "version", "bugs": []}
+  {"date": "2026-12-24", "system": "asa", "version": "9.24(15)", "kind": "version", "bugs": []},
+  {"date": "2026-12-25", "system": "iosxe", "version": "17.18.6", "kind": "fixed_added", "bugs": ["CSCwt17412", "CSCwv86632", "CSCww34203", "CSCww97764"]}
 ]
