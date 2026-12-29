@@ -1174,7 +1174,10 @@
         "ISR 4000"
       ],
       "chapters": [],
-      "etags": []
+      "etags": [
+        "4c8b2-66331084e21fa"
+      ],
+      "revised": "2026-12-22"
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/routers/asr1000/release/notes/xe-16-11/asr1000-rel-notes-xe-16-11.html",
