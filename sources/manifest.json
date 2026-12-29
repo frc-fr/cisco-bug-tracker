@@ -815,7 +815,9 @@
       ],
       "chapters": [],
       "revised": null,
-      "etags": []
+      "etags": [
+        "W/\"58c85-663be1b7657e6"
+      ]
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/1100/release/17-2/isr1k-rel-notes-xe-17-2-x.html",
@@ -824,8 +826,10 @@
         "ISR 1000"
       ],
       "chapters": [],
-      "revised": null,
-      "etags": []
+      "revised": "2026-07-08",
+      "etags": [
+        "4d126-6561bbd8ed75f"
+      ]
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/1100/release/17-3/isr1k-rel-notes-xe-17-3-x.html",
@@ -894,8 +898,10 @@
         "ISR 1000"
       ],
       "chapters": [],
-      "revised": null,
-      "etags": []
+      "revised": "2026-08-26",
+      "etags": [
+        "78451-659ea9f89f775"
+      ]
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/1100/release/isr1k-release-notes-xe-26-1-x.html",
@@ -976,8 +982,10 @@
         "ISR 4000"
       ],
       "chapters": [],
-      "revised": null,
-      "etags": []
+      "revised": "2026-07-04",
+      "etags": [
+        "5c401-655ccd3a7293e"
+      ]
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/release/xe-16-9/isr4k-rel-notes-xe-16-9.html",
@@ -1174,10 +1182,10 @@
         "ISR 4000"
       ],
       "chapters": [],
+      "revised": "2026-12-22",
       "etags": [
         "4c8b2-66331084e21fa"
-      ],
-      "revised": "2026-12-22"
+      ]
     },
     {
       "url": "https://www.cisco.com/c/en/us/td/docs/routers/asr1000/release/notes/xe-16-11/asr1000-rel-notes-xe-16-11.html",
